@@ -1,0 +1,90 @@
+{
+  "slug": "neon-kyoto-alley",
+  "title": "Neon Kyoto Rain · Lantern Cat Alley",
+  "headline": "KYOTO RAIN",
+  "eyebrow": "PARALLAX BANANA 3 · 10-LAYER GENRE DEMO",
+  "subtitle": "Rainy blue-hour Kyoto alley that crossfades pixel-for-pixel into midnight lantern glow—independently composed for Desktop 16:9 and Mobile 9:16.",
+  "particle_mode": "rain-to-neon",
+  "palette": {
+    "bg": "#0c0f1a",
+    "surface": "#15192b",
+    "accent": "#f6b454",
+    "accent2": "#e85d5d",
+    "ink": "#f5f4f8",
+    "headline_day": "#fff9f0",
+    "headline_dusk": "#ffd27d"
+  },
+  "atmospheres": {
+    "day": "Blue Hour Rain",
+    "golden": "Lantern Dusk",
+    "dusk": "Midnight Glow"
+  },
+  "cues": [
+    {
+      "at": 0.14,
+      "eyebrow": "01 · INTERLEAVED DEPTH",
+      "title": "Blue Hour in Gion",
+      "body": "Display typography floats in the misty upper sky at Z=2 before sliding cleanly behind the wet cobblestone footbridge at Z=3."
+    },
+    {
+      "at": 0.5,
+      "eyebrow": "02 · PIXEL-LOCKED NIGHT",
+      "title": "Midnight Lantern Reflections",
+      "body": "Layer 1B relights every shoji window and wet cobblestone pixel-for-pixel while the calico cat and maple branches grade in sync."
+    },
+    {
+      "at": 0.84,
+      "eyebrow": "03 · DUAL-ASPECT 10-LAYER",
+      "title": "Desktop 16:9 + Mobile 9:16",
+      "body": "Independent landscape and portrait plates auto-switch seamlessly between computer and phone with zero subject drift."
+    }
+  ],
+  "layer_cards": [
+    {
+      "key": "bgDay",
+      "z": "Z = 1",
+      "name": "Layer 1A/1B · Kyoto Alley Plate",
+      "tag": "Opaque 16:9 & 9:16 · Pixel-Locked Midnight",
+      "desc": "Dedicated landscape and portrait rainy Kyoto vistas with calm upper sky and pixel-locked midnight lantern relights."
+    },
+    {
+      "key": "midground",
+      "z": "Z = 3",
+      "name": "Layer 2 · Cobblestone Footbridge",
+      "tag": "RGBA Transparent · Occludes Headline",
+      "desc": "Isolated wet stone path, dark-timber arched bridge, and mossy stone lanterns occupying the lower 42% of the frame."
+    },
+    {
+      "key": "hero",
+      "z": "Z = 4",
+      "name": "Layer 3 · Lantern Calico Cat",
+      "tag": "RGBA Transparent · Dual-Aspect Locked",
+      "desc": "Fluffy calico cat in a crimson-and-gold brocade neckerchief holding a warm paper lantern, framed natively for 16:9 and 9:16."
+    },
+    {
+      "key": "foreground",
+      "z": "Z = 6",
+      "name": "Layer 4 · Maple & Paper Lantern Frame",
+      "tag": "RGBA Transparent · Center 75% Clear",
+      "desc": "Rain-beaded crimson autumn maple branches and glowing red paper lanterns hugging the outer edges at the fastest parallax velocity."
+    }
+  ],
+  "colophon": "Built with Parallax Banana 3 · Neon Kyoto Rain 10-Layer Demo · MWG v1.0.4 Compliant.",
+  "repo_url": "https://github.com/avescheong/Parallax_Banana_3",
+  "layers": {
+    "desktop": {
+      "layer_1a_day": "assets/desktop/layer_1a_day.webp",
+      "layer_1b_dusk": "assets/desktop/layer_1b_dusk.webp",
+      "layer_2_midground": "assets/desktop/layer_2_midground.webp",
+      "layer_3_hero": "assets/desktop/layer_3_hero.webp",
+      "layer_4_foreground": "assets/desktop/layer_4_foreground.webp"
+    },
+    "mobile": {
+      "layer_1a_day": "assets/mobile/layer_1a_day.webp",
+      "layer_1b_dusk": "assets/mobile/layer_1b_dusk.webp",
+      "layer_2_midground": "assets/mobile/layer_2_midground.webp",
+      "layer_3_hero": "assets/mobile/layer_3_hero.webp",
+      "layer_4_foreground": "assets/mobile/layer_4_foreground.webp"
+    }
+  }
+}

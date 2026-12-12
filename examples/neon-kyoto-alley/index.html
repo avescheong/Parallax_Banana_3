@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Neon Kyoto Rain · Lantern Cat Alley</title>
+<style>
+  :root {
+    --bg: #0c0f1a;
+    --surface: #15192b;
+    --accent: #f6b454;
+    --accent-2: #e85d5d;
+    --ink: #f5f4f8;
+    --headline-day: #fff9f0;
+    --headline-dusk: #ffd27d;
+    --sc-p: 0;
+    --dusk: 0;
+    --mx: 0;
+    --my: 0;
+    --xray: 52%;
+    --glass: rgba(11, 18, 21, 0.68);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  /* ===== FLOATING GLASS NAV ===== */
+  .top-nav {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    max-width: calc(100vw - 16px);
+  }
+
+  .nav-brand {
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: clip;
+    text-overflow: ellipsis;
+    max-width: 210px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-links a {
+    color: rgba(244, 247, 245, 0.86);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-mobile-jump {
+    display: none;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-mobile-jump a {
+    color: rgba(244, 247, 245, 0.86);
+    text-decoration: none;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    white-space: nowrap;
+  }
+
+  .aspect-toggle-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent-2);
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(82, 209, 160, 0.14);
+    border: 1px solid rgba(82, 209, 160, 0.35);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .aspect-toggle-btn:hover {
+    background: rgba(82, 209, 160, 0.26);
+    border-color: var(--accent-2);
+    color: #fff;
+  }
+
+  .aspect-toggle-btn.is-override {
+    background: rgba(242, 193, 78, 0.22);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nav-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(244, 247, 245, 0.88);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    white-space: nowrap;
+  }
+
+  .nav-progress-bar {
+    width: 34px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: clip;
+  }
+
+  .nav-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    border-radius: 999px;
+  }
+
+  .audio-btn {
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .audio-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: var(--accent); }
+  .audio-btn[aria-pressed="true"] {
+    background: rgba(82, 209, 160, 0.22);
+    border-color: var(--accent-2);
+    color: #fff;
+  }
+
+  /* ===== ACT 1: PINNED SCROLL HERO (MWG 100svh/100dvh) ===== */
+  .scroll-track {
+    position: relative;
+    height: 360vh;
+    width: 100%;
+    background: radial-gradient(circle at 50% 35%, rgba(24, 42, 46, 0.9), var(--bg));
+  }
+
+  .sticky-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    width: 100%;
+    overflow: clip;
+    background: var(--bg);
+    isolation: isolate;
+    margin: 0 auto;
+    transition: max-width 0.4s ease, border-radius 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  @supports (height: 100dvh) {
+    .sticky-stage { height: 100dvh; }
+  }
+
+  /* Desktop interactive 9:16 Phone Preview Frame when user clicks aspect badge */
+  body.preview-phone .sticky-stage {
+    max-width: min(430px, 56vh);
+    border-radius: 28px;
+    box-shadow: 0 0 0 8px rgba(18, 33, 38, 0.92), 0 28px 80px rgba(0, 0, 0, 0.72);
+  }
+
+  .plane {
+    position: absolute;
+    inset: -5%;
+    width: 110%;
+    height: 110%;
+    pointer-events: none;
+    will-change: transform, opacity, filter;
+  }
+
+  .plane img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* Z=1: Background Day + Pixel-Locked Dusk Crossfade */
+  .plane-bg {
+    z-index: 1;
+    transform:
+      translate3d(
+        calc(var(--mx) * -8px),
+        calc(var(--sc-p) * -2.2% + var(--my) * -6px),
+        0
+      )
+      scale(calc(1.02 + var(--sc-p) * 0.05));
+  }
+
+  .plane-bg .img-dusk {
+    position: absolute;
+    inset: 0;
+    opacity: var(--dusk);
+  }
+
+  /* Z=2: Interleaved Display Headline (descends behind Midground Ridge) */
+  .plane-headline {
+    z-index: 2;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: clamp(66px, 9.2vh, 108px);
+    padding-inline: 16px;
+    text-align: center;
+    pointer-events: none;
+    transform: translate3d(
+      calc(var(--mx) * -12px),
+      calc(var(--sc-p) * 44vh),
+      0
+    );
+    opacity: calc(1 - max(0, (var(--sc-p) - 0.72) * 3.0));
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: clamp(9.5px, 1.05vw, 12px);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 253, 245, 0.96);
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(11, 18, 21, 0.44);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 18px rgba(8, 18, 24, 0.28);
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 8.2vw, 7.2rem);
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    color: var(--headline-day);
+    text-shadow:
+      0 8px 32px rgba(10, 20, 28, 0.42),
+      0 2px 6px rgba(10, 20, 28, 0.34);
+    max-width: 92vw;
+  }
+
+  /* Z=3: Midground Ridge (occludes descending headline) */
+  .plane-midground {
+    z-index: 3;
+    transform:
+      translate3d(
+        calc(var(--mx) * -16px),
+        calc(3.5% - var(--sc-p) * 6.5% + var(--my) * -10px),
+        0
+      )
+      scale(calc(1.03 + var(--sc-p) * 0.04));
+    filter:
+      brightness(calc(1 - var(--dusk) * 0.24))
+      contrast(calc(1 + var(--dusk) * 0.06))
+      sepia(calc(var(--dusk) * 0.14))
+      hue-rotate(calc(var(--dusk) * -14deg));
+  }
+
+  /* Z=4: Hero Subject */
+  .plane-hero {
+    z-index: 4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transform:
+      translate3d(
+        calc(var(--mx) * -24px),
+        calc(4% - var(--sc-p) * 8.5% + var(--my) * -12px),
+        0
+      )
+      scale(calc(1.0 + var(--sc-p) * 0.06));
+    filter:
+      brightness(calc(1 - var(--dusk) * 0.18))
+      sepia(calc(var(--dusk) * 0.12))
+      drop-shadow(0 18px 28px rgba(0, 0, 0, 0.28));
+  }
+
+  .plane-hero img {
+    width: auto;
+    height: 76%;
+    max-width: 92%;
+    object-fit: contain;
+    object-position: center bottom;
+    margin-bottom: 3%;
+    animation: heroBreathe 5.2s ease-in-out infinite;
+  }
+
+  @keyframes heroBreathe {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-6px) scale(1.008); }
+  }
+
+  /* Z=5: Live Ambient Particle Canvas */
+  #particleCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* Z=6: Foreground Framing (fastest parallax) */
+  .plane-foreground {
+    z-index: 6;
+    transform:
+      translate3d(
+        calc(var(--mx) * -36px),
+        calc(2% - var(--sc-p) * 11% + var(--my) * -18px),
+        0
+      )
+      scale(calc(1.05 + var(--sc-p) * 0.12));
+    filter:
+      brightness(calc(1 - var(--dusk) * 0.28))
+      sepia(calc(var(--dusk) * 0.15));
+  }
+
+  /* Z=7: Interactive Story Cue Cards with Beat Rail */
+  .cue-layer {
+    position: absolute;
+    left: clamp(16px, 3vw, 40px);
+    bottom: clamp(20px, 4.5vh, 46px);
+    z-index: 7;
+    width: min(316px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+
+  .cue-card {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 17px;
+    border-radius: 16px;
+    background: rgba(11, 18, 21, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44);
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+  }
+
+  .cue-card.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .cue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .cue-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .cue-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .cue-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    padding: 0;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .cue-dot.active {
+    width: 18px;
+    background: var(--accent);
+  }
+
+  .cue-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+
+  .cue-body {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: rgba(244, 247, 245, 0.88);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    right: clamp(16px, 3vw, 40px);
+    bottom: clamp(20px, 4.5vh, 42px);
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(11, 18, 21, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  /* ===== PORTRAIT / HANDPHONE 9:16 TUNING ===== */
+  body[data-aspect="mobile"] .plane-headline {
+    padding-top: clamp(72px, 11.8vh, 128px);
+  }
+
+  body[data-aspect="mobile"] .hero-title {
+    font-size: clamp(2.7rem, 12.5vw, 4.4rem);
+  }
+
+  body[data-aspect="mobile"] .plane-hero img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  body[data-aspect="mobile"] .cue-layer {
+    left: 14px;
+    right: 14px;
+    width: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  body[data-aspect="mobile"] .cue-card {
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  body[data-aspect="mobile"] .scroll-hint {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 116px);
+    padding: 5px 11px;
+    font-size: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .top-nav { gap: 6px; padding: 6px 10px; }
+    .nav-links { display: none; }
+    .nav-mobile-jump { display: inline-flex; gap: 4px; }
+    .nav-mobile-jump a { padding: 3px 6px; font-size: 10px; }
+    .nav-brand { max-width: 78px; font-size: 10px; letter-spacing: 0.06em; }
+    .aspect-toggle-btn { padding: 3px 7px; font-size: 9.5px; }
+    .nav-progress { padding: 3px 6px; font-size: 9.5px; }
+    .nav-progress-bar { display: none; }
+    .audio-btn { padding: 3px 8px; font-size: 9.5px; }
+  }
+
+  /* ===== ACT 2 & ACT 3 (MWG content-visibility: auto) ===== */
+  .section {
+    position: relative;
+    z-index: 10;
+    padding: clamp(52px, 7.5vw, 96px) clamp(16px, 4vw, 48px);
+    max-width: 1280px;
+    margin: 0 auto;
+    content-visibility: auto;
+    contain-intrinsic-size: 900px;
+  }
+
+  .section-head {
+    max-width: 720px;
+    margin-bottom: 28px;
+  }
+
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.9rem);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    color: rgba(244, 247, 245, 0.78);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .studio-grid { grid-template-columns: 1fr; }
+  }
+
+  .studio-viewport-wrap {
+    position: relative;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 30%, rgba(82, 209, 160, 0.13), rgba(8, 13, 16, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 36px 20px;
+    overflow: clip;
+    perspective: 1350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    touch-action: pan-y;
+  }
+
+  .studio-viewport-wrap.is-orbitable {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .studio-viewport-wrap.is-orbitable:active {
+    cursor: grabbing;
+  }
+
+  .studio-viewport-wrap.mobile-exploded-pad {
+    min-height: 490px;
+    padding: 56px 20px;
+  }
+
+  .viewport-badge {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 25;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(11, 18, 21, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--accent);
+    pointer-events: none;
+  }
+
+  .orbit-reset-btn {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 25;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    cursor: pointer;
+    display: none;
+  }
+
+  .orbit-reset-btn.visible { display: inline-flex; }
+
+  .studio-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: clip;
+    background: #0d161a;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s ease, aspect-ratio 0.45s ease;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  .studio-stage.is-dragging {
+    transition: none;
+  }
+
+  .studio-stage.is-mobile {
+    width: min(300px, 100%);
+    aspect-ratio: 9 / 16;
+  }
+
+  .studio-stage.exploded {
+    overflow: visible;
+  }
+
+  .s-plane {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.45s ease;
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+
+  .s-plane.hidden { opacity: 0 !important; }
+
+  .s-plane img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .s-plane.s-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .s-plane.s-hero img {
+    width: auto;
+    height: 78%;
+    max-width: 94%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .studio-stage.is-mobile .s-plane.s-hero img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  .s-plane.s-headline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 7%;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3.6vw, 3.4rem);
+    color: var(--headline-day);
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.38);
+  }
+
+  .studio-stage.is-mobile .s-plane.s-headline {
+    padding-top: 12%;
+    font-size: 2.1rem;
+  }
+
+  .studio-stage.exploded .s-plane {
+    outline: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.38);
+  }
+
+  /* ===== BOLD INNOVATION: LIVE PIXEL-LOCKED X-RAY CURTAIN ===== */
+  .studio-stage.xray-active #sp-bgDusk {
+    opacity: 1 !important;
+    clip-path: inset(0 calc(100% - var(--xray, 52%)) 0 0);
+  }
+
+  .xray-curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    pointer-events: auto;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+
+  .studio-stage.xray-active .xray-curtain {
+    display: block;
+  }
+
+  .xray-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--xray, 52%);
+    width: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 16px rgba(242, 193, 78, 0.9);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .xray-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(11, 18, 21, 0.88);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .xray-tag {
+    position: absolute;
+    bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(11, 18, 21, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    pointer-events: none;
+  }
+
+  .xray-tag.left { left: 12px; color: var(--accent); }
+  .xray-tag.right { right: 12px; color: var(--accent-2); }
+
+  .studio-controls {
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ctrl-group h3 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill-btn {
+    flex: 1 1 auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .pill-btn:hover { border-color: var(--accent); }
+  .pill-btn.active {
+    background: var(--accent);
+    color: #0b1215;
+    border-color: var(--accent);
+  }
+
+  .toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toggle-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .toggle-item input {
+    accent-color: var(--accent-2);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .range-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .range-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(244, 247, 245, 0.78);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* ===== ACT 3: ISOLATED LAYER BREAKDOWN & LIGHTBOX ===== */
+  .breakdown-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .layer-card {
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 18px;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .layer-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(242, 193, 78, 0.55);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  }
+
+  .checkerboard {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-color: #162228;
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.06) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.06) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    overflow: clip;
+  }
+
+  .breakdown-grid.mobile-plates .checkerboard {
+    aspect-ratio: 9 / 16;
+    max-height: 360px;
+  }
+
+  .checkerboard img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .z-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(11, 18, 21, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--accent);
+  }
+
+  .inspect-chip {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(11, 18, 21, 0.84);
+    border: 1px solid rgba(82, 209, 160, 0.35);
+    color: var(--accent-2);
+  }
+
+  .layer-card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .layer-card-body h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .layer-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-2);
+  }
+
+  .layer-card-body p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(244, 247, 245, 0.76);
+  }
+
+  /* ===== ONE-SHOT CLI CONVERSION BAR ===== */
+  .cli-cta-bar {
+    margin-top: 38px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(18, 33, 38, 0.96), rgba(12, 24, 28, 0.96));
+    border: 1px solid rgba(82, 209, 160, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .cli-cta-copy h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    margin-bottom: 4px;
+    color: #fff;
+  }
+
+  .cli-cta-copy p {
+    font-size: 13px;
+    color: rgba(244, 247, 245, 0.76);
+  }
+
+  .cli-cmd-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: rgba(7, 13, 16, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 9px 12px;
+    max-width: 100%;
+  }
+
+  .cli-cmd-box code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    word-break: break-all;
+  }
+
+  .copy-cli-btn {
+    border: 1px solid var(--accent-2);
+    background: rgba(82, 209, 160, 0.18);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .copy-cli-btn:hover,
+  .copy-cli-btn.copied {
+    background: var(--accent-2);
+    color: #07130f;
+  }
+
+  .colophon {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: rgba(244, 247, 245, 0.74);
+  }
+
+  .colophon-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .back-top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .back-top-btn:hover {
+    border-color: var(--accent);
+    background: rgba(242, 193, 78, 0.16);
+  }
+
+  /* ===== PLATE LIGHTBOX MODAL ===== */
+  .plate-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(6, 10, 12, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .plate-modal.open { display: flex; }
+
+  .plate-modal-card {
+    width: min(920px, 100%);
+    max-height: 90vh;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+  }
+
+  .plate-modal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .plate-modal-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .plate-modal-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-2);
+  }
+
+  .plate-modal-stage {
+    position: relative;
+    height: min(62vh, 520px);
+    background-color: #162228;
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.06) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.06) 75%);
+    background-size: 22px 22px;
+    background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .plate-modal-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* ===== MWG CALM MODE (prefers-reduced-motion) ===== */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .plane-hero img { animation: none !important; }
+    .s-plane, .cue-card, .studio-stage { transition: none !important; }
+    #particleCanvas { display: none; }
+  }
+</style>
+</head>
+<body id="top" data-aspect="desktop">
+
+<nav class="top-nav" aria-label="Scene navigation">
+  <span class="nav-brand" id="navBrand">PARALLAX BANANA</span>
+  <div class="nav-links">
+    <a href="#act-hero">Scroll Stage</a>
+    <a href="#act-studio">3D Layer Studio</a>
+    <a href="#act-breakdown">Isolated Planes</a>
+  </div>
+  <div class="nav-mobile-jump">
+    <a href="#act-studio">3D</a>
+    <a href="#act-breakdown">Plates</a>
+  </div>
+  <button class="aspect-toggle-btn" id="aspectBadge" type="button" title="Toggle live 16:9 desktop / 9:16 mobile preview">Auto · 16:9</button>
+  <span class="nav-progress" aria-label="Scroll progress">
+    <span class="nav-progress-bar"><span class="nav-progress-fill" id="scrollFill"></span></span>
+    <span id="scrollReadout">0%</span>
+  </span>
+  <button class="audio-btn" id="audioToggle" type="button" aria-pressed="false">Sound: Off</button>
+</nav>
+
+<!-- ACT 1: PINNED SCROLL HERO (AUTO-SWITCHING 16:9 <-> 9:16) -->
+<section class="scroll-track" id="act-hero" aria-label="Scroll-driven parallax hero">
+  <div class="sticky-stage" id="heroStage">
+    <div class="plane plane-bg">
+      <img data-hero-asset="bgDay" fetchpriority="high" alt="Background plate morning" />
+      <img data-hero-asset="bgDusk" class="img-dusk" decoding="async" alt="Background plate twilight" />
+    </div>
+
+    <div class="plane-headline">
+      <div class="hero-eyebrow" id="heroEyebrow"></div>
+      <h1 class="hero-title" id="heroTitle"></h1>
+    </div>
+
+    <div class="plane plane-midground">
+      <img data-hero-asset="midground" decoding="async" alt="Midground terrain ridge" />
+    </div>
+
+    <div class="plane plane-hero">
+      <img data-hero-asset="hero" fetchpriority="high" alt="Hero subject" />
+    </div>
+
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <div class="plane plane-foreground">
+      <img data-hero-asset="foreground" decoding="async" alt="Foreground framing" />
+    </div>
+
+    <div class="cue-layer" id="cueLayer" aria-live="polite"></div>
+    <div class="scroll-hint" id="scrollHint">Scroll to explore ↓</div>
+  </div>
+</section>
+
+<!-- ACT 2: INTERACTIVE LAYER & ATMOSPHERE STUDIO -->
+<section class="section" id="act-studio">
+  <div class="section-head">
+    <div class="section-kicker">Act II · Interactive 10-Layer Studio</div>
+    <h2 class="section-title">Inspect Desktop 16:9 &amp; Mobile 9:16 Depth Planes</h2>
+    <p class="section-desc" id="studioSubtitle"></p>
+  </div>
+
+  <div class="studio-grid">
+    <div class="studio-viewport-wrap" id="studioViewportWrap">
+      <span class="viewport-badge" id="viewportModeBadge">Flat 2.5D Camera</span>
+      <button class="orbit-reset-btn" id="orbitResetBtn" type="button">Reset Angle</button>
+      <div class="studio-stage" id="studioStage">
+        <div class="s-plane" id="sp-bgDay">
+          <img data-studio-asset="bgDay" decoding="async" alt="Studio background day" />
+        </div>
+        <div class="s-plane" id="sp-bgDusk" style="opacity:0;">
+          <img data-studio-asset="bgDusk" decoding="async" alt="Studio background dusk" />
+        </div>
+        <div class="s-plane s-headline" id="sp-headline">
+          <span id="studioHeadline"></span>
+        </div>
+        <div class="s-plane" id="sp-midground">
+          <img data-studio-asset="midground" decoding="async" alt="Studio midground ridge" />
+        </div>
+        <div class="s-plane s-hero" id="sp-hero">
+          <img data-studio-asset="hero" decoding="async" alt="Studio hero subject" />
+        </div>
+        <div class="s-plane" id="sp-foreground">
+          <img data-studio-asset="foreground" decoding="async" alt="Studio foreground framing" />
+        </div>
+
+        <!-- BOLD INNOVATION: Pixel-Locked Morning <-> Twilight X-Ray Curtain -->
+        <div class="xray-curtain" id="xrayCurtain" role="slider" aria-label="Drag to compare Morning Mist and Pixel-Locked Twilight" aria-valuemin="5" aria-valuemax="95" aria-valuenow="52" tabindex="0">
+          <span class="xray-tag left">1B · Twilight</span>
+          <span class="xray-tag right">1A · Morning</span>
+          <div class="xray-divider">
+            <div class="xray-handle">⇄</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-controls">
+      <div class="ctrl-group">
+        <h3>Camera &amp; Inspection Mode</h3>
+        <div class="pill-row" id="cameraModeBtns">
+          <button class="pill-btn active" type="button" data-cam-mode="flat">Flat 2.5D</button>
+          <button class="pill-btn" type="button" data-cam-mode="exploded">3D Exploded</button>
+          <button class="pill-btn" type="button" data-cam-mode="xray">X-Ray Split</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group" id="studioAspectGroup">
+        <h3>Viewport Plate Set</h3>
+        <div class="pill-row" id="studioAspectBtns">
+          <button class="pill-btn active" type="button" data-studio-aspect="desktop">Desktop 16:9</button>
+          <button class="pill-btn" type="button" data-studio-aspect="mobile">Mobile 9:16</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group" id="atmoGroup">
+        <h3>Atmosphere Lighting</h3>
+        <div class="pill-row" id="atmoButtons">
+          <button class="pill-btn active" type="button" data-atmo="day">Morning</button>
+          <button class="pill-btn" type="button" data-atmo="golden">Golden Hour</button>
+          <button class="pill-btn" type="button" data-atmo="dusk">Twilight</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <h3>Depth Planes (Z-Stack)</h3>
+        <div class="toggle-list">
+          <label class="toggle-item"><span>Z=1 · Background Plate</span><input type="checkbox" checked data-toggle="bg" /></label>
+          <label class="toggle-item"><span>Z=2 · Interleaved Headline</span><input type="checkbox" checked data-toggle="headline" /></label>
+          <label class="toggle-item"><span>Z=3 · Midground Ridge</span><input type="checkbox" checked data-toggle="midground" /></label>
+          <label class="toggle-item"><span>Z=4 · Hero Subject</span><input type="checkbox" checked data-toggle="hero" /></label>
+          <label class="toggle-item"><span>Z=6 · Foreground Framing</span><input type="checkbox" checked data-toggle="foreground" /></label>
+        </div>
+      </div>
+
+      <div class="ctrl-group range-wrap">
+        <h3>Depth Parallax Scrub</h3>
+        <div class="range-meta"><span>Start (0%)</span><span id="scrubVal">20%</span><span>Deep (100%)</span></div>
+        <input type="range" id="depthScrub" min="0" max="100" value="20" aria-label="Depth parallax scrub" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 3: ISOLATED LAYER BREAKDOWN & ONE-SHOT CLI CTA -->
+<section class="section" id="act-breakdown">
+  <div class="section-head">
+    <div class="section-kicker">Act III · Asset Craft</div>
+    <h2 class="section-title">Isolated Transparent Plates</h2>
+    <p class="section-desc">Each plane is independently composed for Desktop 16:9 and Mobile 9:16, optimized to Lanczos WebP, and hydrated on demand. Click any plate to inspect full transparency.</p>
+  </div>
+
+  <div class="breakdown-toolbar" id="breakdownToolbar">
+    <button class="pill-btn active" type="button" data-bd-aspect="desktop" style="flex:0 0 auto;">Desktop 16:9 Plates</button>
+    <button class="pill-btn" type="button" data-bd-aspect="mobile" style="flex:0 0 auto;">Mobile 9:16 Plates</button>
+  </div>
+
+  <div class="breakdown-grid" id="breakdownGrid"></div>
+
+  <div class="cli-cta-bar">
+    <div class="cli-cta-copy">
+      <h3>Build Your Own 10-Layer Banner in One Shot</h3>
+      <p>Run the open-source CLI to generate paired 16:9 + 9:16 plates, clean RGBA transparency, and MWG-compliant HTML.</p>
+    </div>
+    <div class="cli-cmd-box">
+      <code id="cliCmdText">python parallax_banana.py "Your scene..." --aspect both</code>
+      <button class="copy-cli-btn" id="copyCliBtn" type="button">Copy CLI</button>
+    </div>
+  </div>
+
+  <footer class="colophon">
+    <div id="colophonText"></div>
+    <div class="colophon-actions">
+      <a class="back-top-btn" id="repoLinkBtn" href="https://github.com/avescheong/Parallax_Banana_3" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      <a class="back-top-btn" href="#top">Back to Top ↑</a>
+    </div>
+  </footer>
+</section>
+
+<!-- PLATE LIGHTBOX MODAL -->
+<div class="plate-modal" id="plateModal" role="dialog" aria-modal="true" aria-labelledby="modalPlateTitle">
+  <div class="plate-modal-card">
+    <div class="plate-modal-head">
+      <div>
+        <div class="plate-modal-title" id="modalPlateTitle">Plate Inspector</div>
+        <div class="plate-modal-meta" id="modalPlateMeta">16:9 · RGBA Transparent</div>
+      </div>
+      <div class="colophon-actions">
+        <button class="pill-btn" id="modalAspectSwap" type="button" style="flex:0 0 auto;padding:6px 11px;">Switch to 9:16</button>
+        <button class="back-top-btn" id="modalCloseBtn" type="button">Close ✕</button>
+      </div>
+    </div>
+    <div class="plate-modal-stage">
+      <img id="modalPlateImg" alt="Inspected transparent plate" />
+    </div>
+  </div>
+</div>
+
+<script>
+const SCENE_CONFIG = {
+  "slug": "neon-kyoto-alley",
+  "title": "Neon Kyoto Rain · Lantern Cat Alley",
+  "headline": "KYOTO RAIN",
+  "eyebrow": "PARALLAX BANANA 3 · 10-LAYER GENRE DEMO",
+  "subtitle": "Rainy blue-hour Kyoto alley that crossfades pixel-for-pixel into midnight lantern glow—independently composed for Desktop 16:9 and Mobile 9:16.",
+  "hasMobile": true,
+  "particleMode": "rain-to-neon",
+  "palette": {
+    "bg": "#0c0f1a",
+    "surface": "#15192b",
+    "accent": "#f6b454",
+    "accent2": "#e85d5d",
+    "ink": "#f5f4f8",
+    "headlineDay": "#fff9f0",
+    "headlineDusk": "#ffd27d"
+  },
+  "atmospheres": {
+    "day": "Blue Hour Rain",
+    "golden": "Lantern Dusk",
+    "dusk": "Midnight Glow"
+  },
+  "cues": [
+    {
+      "at": 0.14,
+      "eyebrow": "01 · INTERLEAVED DEPTH",
+      "title": "Blue Hour in Gion",
+      "body": "Display typography floats in the misty upper sky at Z=2 before sliding cleanly behind the wet cobblestone footbridge at Z=3."
+    },
+    {
+      "at": 0.5,
+      "eyebrow": "02 · PIXEL-LOCKED NIGHT",
+      "title": "Midnight Lantern Reflections",
+      "body": "Layer 1B relights every shoji window and wet cobblestone pixel-for-pixel while the calico cat and maple branches grade in sync."
+    },
+    {
+      "at": 0.84,
+      "eyebrow": "03 · DUAL-ASPECT 10-LAYER",
+      "title": "Desktop 16:9 + Mobile 9:16",
+      "body": "Independent landscape and portrait plates auto-switch seamlessly between computer and phone with zero subject drift."
+    }
+  ],
+  "layerCards": [
+    {
+      "key": "bgDay",
+      "z": "Z = 1",
+      "name": "Layer 1A/1B · Kyoto Alley Plate",
+      "tag": "Opaque 16:9 & 9:16 · Pixel-Locked Midnight",
+      "desc": "Dedicated landscape and portrait rainy Kyoto vistas with calm upper sky and pixel-locked midnight lantern relights."
+    },
+    {
+      "key": "midground",
+      "z": "Z = 3",
+      "name": "Layer 2 · Cobblestone Footbridge",
+      "tag": "RGBA Transparent · Occludes Headline",
+      "desc": "Isolated wet stone path, dark-timber arched bridge, and mossy stone lanterns occupying the lower 42% of the frame."
+    },
+    {
+      "key": "hero",
+      "z": "Z = 4",
+      "name": "Layer 3 · Lantern Calico Cat",
+      "tag": "RGBA Transparent · Dual-Aspect Locked",
+      "desc": "Fluffy calico cat in a crimson-and-gold brocade neckerchief holding a warm paper lantern, framed natively for 16:9 and 9:16."
+    },
+    {
+      "key": "foreground",
+      "z": "Z = 6",
+      "name": "Layer 4 · Maple & Paper Lantern Frame",
+      "tag": "RGBA Transparent · Center 75% Clear",
+      "desc": "Rain-beaded crimson autumn maple branches and glowing red paper lanterns hugging the outer edges at the fastest parallax velocity."
+    }
+  ],
+  "colophon": "Built with Parallax Banana 3 · Neon Kyoto Rain 10-Layer Demo · MWG v1.0.4 Compliant.",
+  "repoUrl": "https://github.com/avescheong/Parallax_Banana_3"
+};
+
+// Deduplicated Dual-Aspect WebP Asset Registry ({ desktop: {...}, mobile: {...} })
+const ASSETS = {
+  "desktop": {
+    "bgDay": "assets/desktop/layer_1a_day.webp",
+    "bgDusk": "assets/desktop/layer_1b_dusk.webp",
+    "midground": "assets/desktop/layer_2_midground.webp",
+    "hero": "assets/desktop/layer_3_hero.webp",
+    "foreground": "assets/desktop/layer_4_foreground.webp"
+  },
+  "mobile": {
+    "bgDay": "assets/mobile/layer_1a_day.webp",
+    "bgDusk": "assets/mobile/layer_1b_dusk.webp",
+    "midground": "assets/mobile/layer_2_midground.webp",
+    "hero": "assets/mobile/layer_3_hero.webp",
+    "foreground": "assets/mobile/layer_4_foreground.webp"
+  }
+};
+
+(function initScrollcraft() {
+  const cfg = typeof structuredClone === "function"
+    ? structuredClone(SCENE_CONFIG)
+    : JSON.parse(JSON.stringify(SCENE_CONFIG));
+
+  const hasMobile = Boolean(ASSETS.mobile && ASSETS.mobile.bgDay);
+  const portraitMQ = window.matchMedia("(orientation: portrait), (max-width: 768px)");
+  const reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const coarsePointerMQ = window.matchMedia("(pointer: coarse)");
+
+  // 1. Hydrate text & metadata
+  document.title = cfg.title;
+  document.getElementById("navBrand").textContent = cfg.headline || cfg.title;
+  document.getElementById("heroEyebrow").textContent = cfg.eyebrow;
+  document.getElementById("heroTitle").textContent = cfg.headline;
+  document.getElementById("studioHeadline").textContent = cfg.headline;
+  document.getElementById("studioSubtitle").textContent = cfg.subtitle;
+  document.getElementById("colophonText").textContent = cfg.colophon;
+  if (cfg.repo_url) {
+    document.getElementById("repoLinkBtn").href = cfg.repo_url;
+  }
+
+  if (!hasMobile) {
+    document.getElementById("studioAspectGroup").style.display = "none";
+    document.getElementById("breakdownToolbar").style.display = "none";
+    document.getElementById("modalAspectSwap").style.display = "none";
+  }
+
+  const atmoBtns = document.querySelectorAll("#atmoButtons button");
+  atmoBtns.forEach((btn) => {
+    const key = btn.dataset.atmo;
+    if (cfg.atmospheres && cfg.atmospheres[key]) {
+      btn.textContent = cfg.atmospheres[key];
+    }
+  });
+
+  // 2. Build Story Cue Cards with Interactive Beat Rail Dots
+  const track = document.getElementById("act-hero");
+  const cueLayer = document.getElementById("cueLayer");
+  const cueEls = cfg.cues.map((cue, idx) => {
+    const card = document.createElement("article");
+    card.className = "cue-card" + (idx === 0 ? " active" : "");
+    const dotsHtml = cfg.cues
+      .map(
+        (c, dIdx) =>
+          `<button class="cue-dot${dIdx === idx ? " active" : ""}" type="button" data-jump-at="${c.at}" aria-label="Jump to story beat ${dIdx + 1}"></button>`
+      )
+      .join("");
+    card.innerHTML =
+      `<div class="cue-header">` +
+        `<span class="cue-eyebrow">${cue.eyebrow}</span>` +
+        `<div class="cue-dots">${dotsHtml}</div>` +
+      `</div>` +
+      `<div class="cue-title">${cue.title}</div>` +
+      `<p class="cue-body">${cue.body}</p>`;
+    cueLayer.appendChild(card);
+    return { el: card, at: cue.at };
+  });
+
+  cueLayer.addEventListener("click", (e) => {
+    const dot = e.target.closest(".cue-dot");
+    if (!dot) return;
+    const at = Number(dot.dataset.jumpAt || 0);
+    const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+    window.scrollTo({ top: Math.round(maxScroll * at), behavior: reducedMotionMQ.matches ? "auto" : "smooth" });
+  });
+
+  // 3. Build Act 3 Breakdown Cards + Interactive Lightbox Modal
+  const breakdownGrid = document.getElementById("breakdownGrid");
+  let activeBdAspect = "desktop";
+  const plateModal = document.getElementById("plateModal");
+  const modalPlateTitle = document.getElementById("modalPlateTitle");
+  const modalPlateMeta = document.getElementById("modalPlateMeta");
+  const modalPlateImg = document.getElementById("modalPlateImg");
+  const modalAspectSwap = document.getElementById("modalAspectSwap");
+  let modalKey = "bgDay";
+  let modalAspect = "desktop";
+
+  function openPlateModal(item, aspect) {
+    modalKey = item.key;
+    modalAspect = aspect;
+    modalPlateTitle.textContent = `${item.z} · ${item.name}`;
+    updateModalPlate();
+    plateModal.classList.add("open");
+  }
+
+  function updateModalPlate() {
+    const pack = getPack(modalAspect);
+    modalPlateImg.src = pack[modalKey] || "";
+    const ratioLabel = modalAspect === "mobile" ? "Mobile 9:16" : "Desktop 16:9";
+    modalAspectSwap.textContent = modalAspect === "mobile" ? "Switch to 16:9" : "Switch to 9:16";
+    modalPlateImg.onload = () => {
+      modalPlateMeta.textContent = `${ratioLabel} · ${modalPlateImg.naturalWidth}×${modalPlateImg.naturalHeight} WebP`;
+    };
+    modalPlateMeta.textContent = `${ratioLabel} · Loading WebP...`;
+  }
+
+  function closePlateModal() {
+    plateModal.classList.remove("open");
+  }
+
+  modalAspectSwap.addEventListener("click", () => {
+    modalAspect = modalAspect === "mobile" ? "desktop" : "mobile";
+    updateModalPlate();
+  });
+  document.getElementById("modalCloseBtn").addEventListener("click", closePlateModal);
+  plateModal.addEventListener("click", (e) => {
+    if (e.target === plateModal) closePlateModal();
+  });
+
+  cfg.layerCards.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "layer-card";
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Inspect ${item.name}`);
+    card.innerHTML =
+      `<div class="checkerboard">` +
+        `<span class="z-badge">${item.z}</span>` +
+        `<img data-bd-asset="${item.key}" decoding="async" alt="${item.name}" />` +
+        `<span class="inspect-chip">Inspect ↗</span>` +
+      `</div>` +
+      `<div class="layer-card-body">` +
+        `<h4>${item.name}</h4>` +
+        `<div class="layer-tag">${item.tag}</div>` +
+        `<p>${item.desc}</p>` +
+      `</div>`;
+    card.addEventListener("click", () => openPlateModal(item, activeBdAspect));
+    card.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPlateModal(item, activeBdAspect);
+      }
+    });
+    breakdownGrid.appendChild(card);
+  });
+
+  // 4. Dual-Aspect Responsive Auto-Switcher + Interactive Navbar Preview Toggle
+  const studioWrap = document.getElementById("studioViewportWrap");
+  const studioStage = document.getElementById("studioStage");
+  let camMode = "flat"; // "flat" | "exploded" | "xray"
+  const aspectBadge = document.getElementById("aspectBadge");
+  let aspectOverride = null; // null = Auto, "desktop" or "mobile" = manual preview
+
+  function getPack(aspect) {
+    if (aspect === "mobile" && hasMobile) return ASSETS.mobile;
+    return ASSETS.desktop || ASSETS.mobile;
+  }
+
+  function hydrateHeroAspect(aspect, isManual) {
+    const target = (aspect === "mobile" && hasMobile) ? "mobile" : "desktop";
+    document.body.setAttribute("data-aspect", target);
+    const isPhoneFrameOnDesktop = Boolean(isManual && target === "mobile" && !portraitMQ.matches);
+    document.body.classList.toggle("preview-phone", isPhoneFrameOnDesktop);
+
+    const ratioText = target === "mobile" ? "9:16" : "16:9";
+    aspectBadge.textContent = isManual ? `Preview · ${ratioText}` : `Auto · ${ratioText}`;
+    aspectBadge.classList.toggle("is-override", Boolean(isManual));
+
+    const pack = getPack(target);
+    document.querySelectorAll("img[data-hero-asset]").forEach((img) => {
+      const key = img.getAttribute("data-hero-asset");
+      if (pack[key] && img.getAttribute("src") !== pack[key]) {
+        img.src = pack[key];
+      }
+    });
+  }
+
+  function hydrateStudioAspect(aspect) {
+    const target = (aspect === "mobile" && hasMobile) ? "mobile" : "desktop";
+    const pack = getPack(target);
+    document.querySelectorAll("img[data-studio-asset]").forEach((img) => {
+      const key = img.getAttribute("data-studio-asset");
+      if (pack[key]) img.src = pack[key];
+    });
+    document.getElementById("studioStage").classList.toggle("is-mobile", target === "mobile");
+    updateViewportPadding();
+  }
+
+  function hydrateBreakdownAspect(aspect) {
+    const target = (aspect === "mobile" && hasMobile) ? "mobile" : "desktop";
+    activeBdAspect = target;
+    const pack = getPack(target);
+    breakdownGrid.classList.toggle("mobile-plates", target === "mobile");
+    document.querySelectorAll("img[data-bd-asset]").forEach((img) => {
+      const key = img.getAttribute("data-bd-asset");
+      if (pack[key]) img.src = pack[key];
+    });
+  }
+
+  const initialAspect = (portraitMQ.matches && hasMobile) ? "mobile" : "desktop";
+  hydrateHeroAspect(initialAspect, false);
+  hydrateStudioAspect(initialAspect);
+  hydrateBreakdownAspect(initialAspect);
+
+  document.querySelectorAll("[data-studio-aspect]").forEach((b) =>
+    b.classList.toggle("active", b.dataset.studioAspect === initialAspect)
+  );
+  document.querySelectorAll("[data-bd-aspect]").forEach((b) =>
+    b.classList.toggle("active", b.dataset.bdAspect === initialAspect)
+  );
+
+  aspectBadge.addEventListener("click", () => {
+    if (!hasMobile) return;
+    const natural = portraitMQ.matches ? "mobile" : "desktop";
+    if (!aspectOverride) {
+      aspectOverride = natural === "desktop" ? "mobile" : "desktop";
+      hydrateHeroAspect(aspectOverride, true);
+    } else {
+      aspectOverride = null;
+      hydrateHeroAspect(natural, false);
+    }
+  });
+
+  portraitMQ.addEventListener("change", (ev) => {
+    if (!aspectOverride) {
+      hydrateHeroAspect(ev.matches ? "mobile" : "desktop", false);
+    }
+  });
+
+  // 5. Scroll & Pointer Parallax with MWG visibilitychange + IntersectionObserver Auto-Pause
+  const root = document.documentElement;
+  const readout = document.getElementById("scrollReadout");
+  const scrollFill = document.getElementById("scrollFill");
+  const scrollHint = document.getElementById("scrollHint");
+
+  let targetP = 0, curP = 0;
+  let targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
+  let rafId = null;
+  let heroInView = true;
+
+  function computeScrollTarget() {
+    const rect = track.getBoundingClientRect();
+    const maxScroll = Math.max(1, rect.height - window.innerHeight);
+    targetP = Math.min(1, Math.max(0, -rect.top / maxScroll));
+  }
+
+  window.addEventListener("scroll", computeScrollTarget, { passive: true });
+  window.addEventListener("resize", computeScrollTarget, { passive: true });
+  window.addEventListener("pointermove", (e) => {
+    if (coarsePointerMQ.matches || reducedMotionMQ.matches) return;
+    targetMx = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetMy = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  computeScrollTarget();
+
+  // 6. Live Ambient Particle Engine (pollen-to-fireflies | rain-to-neon | snow-to-embers | petals-to-sparks)
+  const canvas = document.getElementById("particleCanvas");
+  const ctx = canvas.getContext("2d");
+  const particleMode = SCENE_CONFIG.particleMode || "pollen-to-fireflies";
+  const particleCount = coarsePointerMQ.matches
+    ? (particleMode === "rain-to-neon" ? 36 : 22)
+    : (particleMode === "rain-to-neon" ? 72 : 46);
+  const particles = Array.from({ length: particleCount }, (_, idx) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.4 + Math.random() * 2.3,
+    len: 12 + Math.random() * 18,
+    vx: (Math.random() - 0.5) * 0.00035,
+    vy: -0.00018 - Math.random() * 0.00032,
+    speed: 0.008 + Math.random() * 0.009,
+    phase: Math.random() * Math.PI * 2,
+    spark: idx % 5 === 0,
+  }));
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(canvas.clientWidth * dpr);
+    canvas.height = Math.floor(canvas.clientHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas, { passive: true });
+
+  function renderFrame(now) {
+    if (document.hidden || !heroInView) {
+      rafId = null;
+      return;
+    }
+
+    const lerp = reducedMotionMQ.matches ? 1 : 0.1;
+    curP += (targetP - curP) * lerp;
+    curMx += (targetMx - curMx) * 0.08;
+    curMy += (targetMy - curMy) * 0.08;
+
+    const dusk = Math.min(1, Math.max(0, (curP - 0.28) / 0.58));
+    root.style.setProperty("--sc-p", curP.toFixed(4));
+    root.style.setProperty("--dusk", dusk.toFixed(4));
+    root.style.setProperty("--mx", reducedMotionMQ.matches ? "0" : curMx.toFixed(4));
+    root.style.setProperty("--my", reducedMotionMQ.matches ? "0" : curMy.toFixed(4));
+
+    const pct = Math.round(curP * 100);
+    readout.textContent = `${pct}%`;
+    scrollFill.style.width = `${pct}%`;
+    scrollHint.style.opacity = curP > 0.06 ? "0" : "1";
+
+    let activeIdx = 0;
+    for (let i = 0; i < cueEls.length; i++) {
+      if (curP >= cueEls[i].at - 0.12) activeIdx = i;
+    }
+    cueEls.forEach((c, idx) => c.el.classList.toggle("active", idx === activeIdx));
+
+    if (!reducedMotionMQ.matches) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      const t = now * 0.001;
+      for (const p of particles) {
+        const pulse = 0.45 + 0.55 * Math.sin(t * 2.2 + p.phase);
+        if (particleMode === "rain-to-neon") {
+          if (p.spark && dusk > 0.25) {
+            p.x += p.vx + Math.sin(t + p.phase) * 0.00018;
+            p.y += p.vy * 1.1;
+            if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+            const px = p.x * w, py = p.y * h, glowR = p.r * (2.0 + dusk * 2.2);
+            const grad = ctx.createRadialGradient(px, py, 0, px, py, glowR);
+            grad.addColorStop(0, `rgba(255, 196, 108, ${0.88 * pulse * dusk})`);
+            grad.addColorStop(0.55, `rgba(240, 92, 92, ${0.38 * pulse * dusk})`);
+            grad.addColorStop(1, "rgba(240, 92, 92, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(px, py, glowR, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            p.y += p.speed;
+            p.x -= p.speed * 0.14;
+            if (p.y > 1.06) { p.y = -0.06; p.x = Math.random() * 1.15; }
+            if (p.x < -0.06) p.x = 1.06;
+            const px = p.x * w, py = p.y * h;
+            ctx.strokeStyle = dusk > 0.4
+              ? `rgba(255, 210, 155, ${0.24 + 0.18 * pulse})`
+              : `rgba(195, 224, 255, ${0.26 + 0.16 * pulse})`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(px - p.len * 0.2, py + p.len);
+            ctx.stroke();
+          }
+        } else if (particleMode === "snow-to-embers") {
+          const dir = dusk > 0.45 ? -1 : 1;
+          p.x += Math.sin(t * 1.4 + p.phase) * 0.00045;
+          p.y += (0.00035 + p.r * 0.00012) * dir;
+          if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+          if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+          const px = p.x * w, py = p.y * h, glowR = p.r * (1.6 + dusk * 2.0);
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, glowR);
+          if (dusk > 0.45) {
+            grad.addColorStop(0, `rgba(255, 165, 72, ${0.9 * pulse})`);
+            grad.addColorStop(0.55, `rgba(255, 84, 48, ${0.42 * pulse})`);
+            grad.addColorStop(1, "rgba(255, 84, 48, 0)");
+          } else {
+            grad.addColorStop(0, `rgba(240, 248, 255, ${0.72 * pulse})`);
+            grad.addColorStop(1, "rgba(240, 248, 255, 0)");
+          }
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, glowR, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (particleMode === "petals-to-sparks") {
+          p.x += 0.00038 + Math.sin(t * 1.8 + p.phase) * 0.0003;
+          p.y += dusk > 0.5 ? -0.00028 : 0.00042;
+          if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+          if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+          if (p.x > 1.05) p.x = -0.05;
+          const px = p.x * w, py = p.y * h;
+          if (dusk > 0.5) {
+            const glowR = p.r * 2.6;
+            const grad = ctx.createRadialGradient(px, py, 0, px, py, glowR);
+            grad.addColorStop(0, `rgba(255, 200, 175, ${0.88 * pulse})`);
+            grad.addColorStop(1, "rgba(255, 130, 165, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(px, py, glowR, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.rotate(t * 1.2 + p.phase);
+            ctx.fillStyle = `rgba(255, 186, 206, ${0.65 * pulse})`;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.9, p.r * 0.95, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        } else {
+          p.x += p.vx + Math.sin(t + p.phase) * 0.00015;
+          p.y += p.vy;
+          if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+          if (p.x < -0.05) p.x = 1.05;
+          if (p.x > 1.05) p.x = -0.05;
+
+          const px = p.x * w;
+          const py = p.y * h;
+          const glowR = p.r * (1.8 + dusk * 2.4);
+
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, glowR);
+          if (dusk > 0.35) {
+            grad.addColorStop(0, `rgba(255, 224, 120, ${0.85 * pulse})`);
+            grad.addColorStop(0.5, `rgba(120, 240, 175, ${0.35 * pulse * dusk})`);
+            grad.addColorStop(1, "rgba(255, 224, 120, 0)");
+          } else {
+            grad.addColorStop(0, `rgba(255, 250, 220, ${0.55 * pulse})`);
+            grad.addColorStop(1, "rgba(255, 250, 220, 0)");
+          }
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, glowR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function ensureLoop() {
+    if (!rafId && !document.hidden && heroInView) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  }
+
+  const heroObserver = new IntersectionObserver(
+    (entries) => {
+      heroInView = entries[0]?.isIntersecting ?? true;
+      if (heroInView) ensureLoop();
+    },
+    { threshold: 0.01 }
+  );
+  heroObserver.observe(track);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
+    } else {
+      ensureLoop();
+      if (audioOn && audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+  });
+
+  ensureLoop();
+
+  // 7. Act 2 Interactive Studio + Drag-to-Orbit 3D + Live X-Ray Curtain
+
+  const viewportModeBadge = document.getElementById("viewportModeBadge");
+  const orbitResetBtn = document.getElementById("orbitResetBtn");
+  const spBgDay = document.getElementById("sp-bgDay");
+  const spBgDusk = document.getElementById("sp-bgDusk");
+  const spHeadline = document.getElementById("sp-headline");
+  const spMid = document.getElementById("sp-midground");
+  const spHero = document.getElementById("sp-hero");
+  const spFore = document.getElementById("sp-foreground");
+  const depthScrub = document.getElementById("depthScrub");
+  const scrubVal = document.getElementById("scrubVal");
+  const xrayCurtain = document.getElementById("xrayCurtain");
+
+  let studioAtmo = "day";
+  let studioScrub = 0.2;
+  let orbitX = 20;
+  let orbitY = -24;
+  let isOrbitDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let startOrbitX = 20;
+  let startOrbitY = -24;
+
+  function updateViewportPadding() {
+    const isMobExploded = camMode === "exploded" && studioStage.classList.contains("is-mobile");
+    studioWrap.classList.toggle("mobile-exploded-pad", isMobExploded);
+  }
+
+  function applyStageTransform() {
+    if (camMode === "exploded") {
+      const s = studioStage.classList.contains("is-mobile") ? 0.62 : 0.72;
+      studioStage.style.transform = `rotateX(${orbitX.toFixed(1)}deg) rotateY(${orbitY.toFixed(1)}deg) scale(${s})`;
+    } else {
+      studioStage.style.transform = "none";
+    }
+  }
+
+  function renderStudio() {
+    const isExploded = camMode === "exploded";
+    const isXray = camMode === "xray";
+
+    studioStage.classList.toggle("exploded", isExploded);
+    studioStage.classList.toggle("xray-active", isXray);
+    studioWrap.classList.toggle("is-orbitable", isExploded);
+    orbitResetBtn.classList.toggle("visible", isExploded);
+    updateViewportPadding();
+    applyStageTransform();
+
+    viewportModeBadge.textContent = isExploded
+      ? "3D Exploded · Drag to Orbit"
+      : isXray
+      ? "Pixel-Locked X-Ray · Drag Curtain"
+      : "Flat 2.5D Camera";
+
+    const duskVal = isXray ? 1 : studioAtmo === "dusk" ? 1 : studioAtmo === "golden" ? 0.52 : 0;
+    spBgDusk.style.opacity = String(duskVal);
+
+    const fgFilter =
+      !isXray && studioAtmo === "dusk"
+        ? "brightness(0.76) sepia(0.14) hue-rotate(-14deg)"
+        : !isXray && studioAtmo === "golden"
+        ? "brightness(0.92) sepia(0.22) saturate(1.18)"
+        : "none";
+
+    spMid.style.filter = fgFilter;
+    spHero.style.filter = fgFilter;
+    spFore.style.filter = fgFilter;
+
+    const zMult = isExploded ? 1 : 0;
+    const p = studioScrub;
+
+    spBgDay.style.transform = `translate3d(0, ${(-p * 2).toFixed(2)}%, ${0 * zMult}px) scale(${(1.02 + p * 0.04).toFixed(3)})`;
+    spBgDusk.style.transform = `translate3d(0, ${(-p * 2).toFixed(2)}%, ${4 * zMult}px) scale(${(1.02 + p * 0.04).toFixed(3)})`;
+    spHeadline.style.transform = `translate3d(0, ${(p * 34).toFixed(2)}%, ${42 * zMult}px)`;
+    spMid.style.transform = `translate3d(0, ${(3 - p * 6).toFixed(2)}%, ${84 * zMult}px) scale(${(1.03 + p * 0.04).toFixed(3)})`;
+    spHero.style.transform = `translate3d(0, ${(3 - p * 8).toFixed(2)}%, ${126 * zMult}px) scale(${(1.0 + p * 0.06).toFixed(3)})`;
+    spFore.style.transform = `translate3d(0, ${(2 - p * 10).toFixed(2)}%, ${170 * zMult}px) scale(${(1.04 + p * 0.1).toFixed(3)})`;
+  }
+
+  document.querySelectorAll("[data-cam-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-cam-mode]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      camMode = btn.dataset.camMode;
+      renderStudio();
+    });
+  });
+
+  orbitResetBtn.addEventListener("click", () => {
+    orbitX = 20;
+    orbitY = -24;
+    applyStageTransform();
+  });
+
+  studioWrap.addEventListener("pointerdown", (e) => {
+    if (camMode !== "exploded" || e.target.closest("button")) return;
+    isOrbitDragging = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    startOrbitX = orbitX;
+    startOrbitY = orbitY;
+    studioStage.classList.add("is-dragging");
+    studioWrap.setPointerCapture(e.pointerId);
+  });
+
+  studioWrap.addEventListener("pointermove", (e) => {
+    if (!isOrbitDragging) return;
+    orbitY = Math.max(-45, Math.min(45, startOrbitY + (e.clientX - dragStartX) * 0.25));
+    orbitX = Math.max(-8, Math.min(38, startOrbitX - (e.clientY - dragStartY) * 0.2));
+    applyStageTransform();
+  });
+
+  const endOrbitDrag = () => {
+    if (!isOrbitDragging) return;
+    isOrbitDragging = false;
+    studioStage.classList.remove("is-dragging");
+  };
+  studioWrap.addEventListener("pointerup", endOrbitDrag);
+  studioWrap.addEventListener("pointercancel", endOrbitDrag);
+
+  // X-Ray Curtain Pointer & Keyboard Control
+  let isXrayDragging = false;
+  function setXrayPct(pct) {
+    const clamped = Math.max(5, Math.min(95, Math.round(pct)));
+    studioStage.style.setProperty("--xray", `${clamped}%`);
+    xrayCurtain.setAttribute("aria-valuenow", String(clamped));
+  }
+
+  function updateXrayFromEvent(e) {
+    const rect = studioStage.getBoundingClientRect();
+    const pct = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+    setXrayPct(pct);
+  }
+
+  xrayCurtain.addEventListener("pointerdown", (e) => {
+    isXrayDragging = true;
+    xrayCurtain.setPointerCapture(e.pointerId);
+    updateXrayFromEvent(e);
+  });
+  xrayCurtain.addEventListener("pointermove", (e) => {
+    if (isXrayDragging) updateXrayFromEvent(e);
+  });
+  xrayCurtain.addEventListener("pointerup", () => { isXrayDragging = false; });
+  xrayCurtain.addEventListener("pointercancel", () => { isXrayDragging = false; });
+  xrayCurtain.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    const cur = Number(xrayCurtain.getAttribute("aria-valuenow") || 52);
+    if (e.key === "ArrowLeft") { e.preventDefault(); setXrayPct(cur - 5); }
+    if (e.key === "ArrowRight") { e.preventDefault(); setXrayPct(cur + 5); }
+  });
+
+  document.querySelectorAll("[data-studio-aspect]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-studio-aspect]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      hydrateStudioAspect(btn.dataset.studioAspect);
+      renderStudio();
+    });
+  });
+
+  document.querySelectorAll("[data-bd-aspect]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-bd-aspect]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      hydrateBreakdownAspect(btn.dataset.bdAspect);
+    });
+  });
+
+  atmoBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      atmoBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      studioAtmo = btn.dataset.atmo;
+      if (camMode === "xray") {
+        camMode = "flat";
+        document.querySelectorAll("[data-cam-mode]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.camMode === "flat")
+        );
+      }
+      renderStudio();
+    });
+  });
+
+  document.querySelectorAll("input[data-toggle]").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const target = cb.dataset.toggle;
+      const hide = !cb.checked;
+      if (target === "bg") {
+        spBgDay.classList.toggle("hidden", hide);
+        spBgDusk.classList.toggle("hidden", hide);
+      } else {
+        const el = document.getElementById("sp-" + target);
+        if (el) el.classList.toggle("hidden", hide);
+      }
+    });
+  });
+
+  depthScrub.addEventListener("input", () => {
+    studioScrub = Number(depthScrub.value) / 100;
+    scrubVal.textContent = `${depthScrub.value}%`;
+    renderStudio();
+  });
+
+  // One-click CLI copy button
+  const copyCliBtn = document.getElementById("copyCliBtn");
+  copyCliBtn.addEventListener("click", async () => {
+    const cmd = document.getElementById("cliCmdText").textContent;
+    try {
+      await navigator.clipboard.writeText(cmd);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = cmd;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    copyCliBtn.textContent = "Copied!";
+    copyCliBtn.classList.add("copied");
+    setTimeout(() => {
+      copyCliBtn.textContent = "Copy CLI";
+      copyCliBtn.classList.remove("copied");
+    }, 1800);
+  });
+
+  // IME-safe Escape shortcut for Modal & 3D Exploded view
+  window.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    if (e.key === "Escape") {
+      if (plateModal.classList.contains("open")) {
+        closePlateModal();
+      } else if (camMode !== "flat") {
+        camMode = "flat";
+        document.querySelectorAll("[data-cam-mode]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.camMode === "flat")
+        );
+        renderStudio();
+      }
+    }
+  });
+
+  renderStudio();
+
+  // 8. Optional Muted-by-Default Web Audio Ambient Pad
+  let audioCtx = null;
+  let masterGain = null;
+  let audioOn = false;
+  const audioBtn = document.getElementById("audioToggle");
+
+  audioBtn.addEventListener("click", () => {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.0001;
+      masterGain.connect(audioCtx.destination);
+
+      [130.81, 196.0, 293.66].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = i === 0 ? "sine" : "triangle";
+        osc.frequency.value = freq;
+        g.gain.value = i === 0 ? 0.14 : 0.05;
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start();
+      });
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    audioOn = !audioOn;
+    masterGain.gain.exponentialRampToValueAtTime(
+      audioOn ? 0.18 : 0.0001,
+      audioCtx.currentTime + 0.5
+    );
+    audioBtn.setAttribute("aria-pressed", String(audioOn));
+    audioBtn.textContent = audioOn ? "Sound: On" : "Sound: Off";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+name: Parallax Banana 3 CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install compiler & test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow>=10.0.0 numpy>=1.24.0
+
+      - name: Bytecode syntax check
+        run: |
+          python -m py_compile parallax_banana.py scripts/alpha_clean.py scripts/build_banner.py scripts/qa_capture_dual.py tests/test_pipeline.py
+
+      - name: Run pipeline & hardening unit tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Cold-start rebuild smoke check (both 10-layer demos)
+        run: |
+          python parallax_banana.py --rebuild-only examples/hero-kai-pythonia/scene.json -o /tmp/ci_kai
+          python parallax_banana.py --rebuild-only examples/neon-kyoto-alley/scene.json -o /tmp/ci_kyoto
+          test -f /tmp/ci_kai/dist/split/index.html
+          test -f /tmp/ci_kai/dist/single/hero-kai-pythonia.html
+          test -f /tmp/ci_kyoto/dist/split/index.html
+          test -f /tmp/ci_kyoto/dist/single/neon-kyoto-alley.html

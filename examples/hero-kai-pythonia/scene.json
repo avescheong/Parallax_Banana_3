@@ -1,0 +1,90 @@
+{
+  "slug": "hero-kai-pythonia",
+  "title": "Hero Kai · Scrolls of Pythonia",
+  "headline": "PYTHONIA",
+  "eyebrow": "PARALLAX BANANA 3 · 16:9 & 9:16 FLAGSHIP",
+  "subtitle": "Responsive 10-layer Scrollcraft flagship: auto-switches between dedicated 16:9 desktop and 9:16 mobile plates, with pixel-locked twilight lighting and a 3D Exploded Layer Studio.",
+  "particle_mode": "pollen-to-fireflies",
+  "palette": {
+    "bg": "#0b1416",
+    "surface": "#122126",
+    "accent": "#f2c14e",
+    "accent2": "#52d1a0",
+    "ink": "#f4f7f5",
+    "headline_day": "#fffdf7",
+    "headline_dusk": "#ffd782"
+  },
+  "atmospheres": {
+    "day": "Morning Mist",
+    "golden": "Golden Valley",
+    "dusk": "Firefly Twilight"
+  },
+  "cues": [
+    {
+      "at": 0.14,
+      "eyebrow": "01 · INTERLEAVED DEPTH",
+      "title": "The Valley Awakens",
+      "body": "Editorial typography sits at Z=2 so it slides cleanly behind the emerald bridge ridge at Z=3 as you scroll."
+    },
+    {
+      "at": 0.5,
+      "eyebrow": "02 · PIXEL-LOCKED DUSK",
+      "title": "Twilight Crossfade",
+      "body": "Layer 1B preserves every mountain crest and sanctuary roof pixel-for-pixel while foreground cutouts grade in sync."
+    },
+    {
+      "at": 0.84,
+      "eyebrow": "03 · DUAL-ASPECT 10-LAYER",
+      "title": "Desktop 16:9 + Mobile 9:16",
+      "body": "Independent Hero Kai 4.0H portrait and landscape plates auto-switch seamlessly between computer and phone."
+    }
+  ],
+  "layer_cards": [
+    {
+      "key": "bgDay",
+      "z": "Z = 1",
+      "name": "Layer 1A/1B · Pythonia Valley Plate",
+      "tag": "Opaque 16:9 & 9:16 · Pixel-Locked Twilight",
+      "desc": "Dedicated landscape and portrait valley vistas with uncluttered upper sky and pixel-locked twilight relights."
+    },
+    {
+      "key": "midground",
+      "z": "Z = 3",
+      "name": "Layer 2 · Stone Bridge Ridge",
+      "tag": "RGBA Transparent · Occludes Headline",
+      "desc": "Isolated meadow and rustic stone-and-timber bridge occupying the lower 40–45% so PYTHONIA tucks behind it."
+    },
+    {
+      "key": "hero",
+      "z": "Z = 4",
+      "name": "Layer 3 · Hero Kai (4.0H Canon)",
+      "tag": "RGBA Transparent · Dual-Aspect Locked",
+      "desc": "Hero Kai holding a glowing scroll of Pythonia, independently framed for 16:9 desktop and 9:16 mobile."
+    },
+    {
+      "key": "foreground",
+      "z": "Z = 6",
+      "name": "Layer 4 · Botanical Edge Frame",
+      "tag": "RGBA Transparent · Center 75% Clear",
+      "desc": "Sun-dappled oak branches, ferns, and wild ivy hugging the outer frame edges at the fastest parallax velocity."
+    }
+  ],
+  "colophon": "Built with Parallax Banana 3 · Dual-Aspect 16:9 + 9:16 Hero Kai Flagship · MWG v1.0.4 Compliant.",
+  "repo_url": "https://github.com/avescheong/Parallax_Banana_3",
+  "layers": {
+    "desktop": {
+      "layer_1a_day": "assets/desktop/layer_1a_day.webp",
+      "layer_1b_dusk": "assets/desktop/layer_1b_dusk.webp",
+      "layer_2_midground": "assets/desktop/layer_2_midground.webp",
+      "layer_3_hero": "assets/desktop/layer_3_hero.webp",
+      "layer_4_foreground": "assets/desktop/layer_4_foreground.webp"
+    },
+    "mobile": {
+      "layer_1a_day": "assets/mobile/layer_1a_day.webp",
+      "layer_1b_dusk": "assets/mobile/layer_1b_dusk.webp",
+      "layer_2_midground": "assets/mobile/layer_2_midground.webp",
+      "layer_3_hero": "assets/mobile/layer_3_hero.webp",
+      "layer_4_foreground": "assets/mobile/layer_4_foreground.webp"
+    }
+  }
+}
