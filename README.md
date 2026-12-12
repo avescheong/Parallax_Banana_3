@@ -16,17 +16,19 @@ Raw AI prompts usually fail on parallax banners because image APIs return opaque
    - `dist/split/` — lightweight production folder (`index.html` ~63 KB for 3-Act Studio / ~11 KB for Banner-Only + `assets/desktop/*.webp` + `assets/mobile/*.webp`) ready for GitHub Pages or Netlify.
 5. **Automatic Responsive Switching & MWG v1.0.4 Guardrails**: Uses `matchMedia("(orientation: portrait), (max-width: 768px)")` to swap native `16:9` and `9:16` planes seamlessly on desktop and phone, plus manual Desktop/Mobile preview toggles in Acts II & III, `overflow-x: clip`, `100svh`/`100dvh`, `fetchpriority="high"`, `content-visibility: auto`, `visibilitychange` + `IntersectionObserver` rAF/audio auto-pause, and `prefers-reduced-motion` Calm Mode.
 
-## Live Showcase Gallery (2 Contrasting 10-Layer Demos)
+## Live Showcase Gallery (3 Live Demos)
 
-Both demos ship unpacked and GitHub Pages-ready under `examples/`, proving one-shot versatility across contrasting genres and lighting moods:
+All demos ship unpacked and GitHub Pages-ready under `examples/`, proving versatility across contrasting genres, lighting moods, and multi-chapter product journeys:
 
 | Showcase | Genre & Palette | Day → Dusk Lighting | Hero Subject (Z=4) | Particle Engine (Z=5) |
 | :--- | :--- | :--- | :--- | :--- |
 | **`examples/hero-kai-pythonia/`** | Sunlit Anime Watercolor Fantasy | Emerald Morning → Firefly Twilight | Zero-Drift Hero Kai (4.0H Canon) | Pollen → Fireflies |
 | **`examples/neon-kyoto-alley/`** | Rainy Cyber-Watercolor Nocturne | Blue-Hour Rain → Midnight Neon Lanterns | Calico Lantern Cat on Cobblestone Bridge | Rain → Neon Sparks |
+| **`examples/eleven-spells-of-kindness/`** | 13-Chapter Product Scroll Journey | 13 Per-Chapter Day → Dusk Transitions | Hero Kai & Companions (65 Embedded Plates) | Multi-Chapter Ambient Particles |
 
 - **Hero Kai · Scrolls of Pythonia (`examples/hero-kai-pythonia/index.html`):** Flagship sunlit valley demo with interleaved `PYTHONIA` headline tucking behind a stone bridge ridge (`Z=3`), Hero Kai (`Z=4`), sun-dappled oak & fern foreground (`Z=6`), plus the Live Morning↔Twilight X-Ray Curtain Slider and 3D Drag-to-Orbit Exploded Layer Studio.
 - **Neon Kyoto Rain · Lantern Cat Alley (`examples/neon-kyoto-alley/index.html`):** Moody nocturnal rain showcase proving clean alpha extraction (`6/6` native RGBA pass) on wet cobblestone midground (`Z=3`), Calico Lantern Cat (`Z=4`), and rain-beaded crimson autumn maple & glowing red paper lantern framing (`Z=6`).
+- **Hero Kai · Eleven Spells of Kindness (`examples/eleven-spells-of-kindness/index.html`):** Complete 13-chapter, 5-tier bilingual (EN / 中文) product showcase scroll journey with 65 embedded WebP parallax plates, a floating chapter progress rail, and direct chapter launchers.
 
 ## Quickstart (3 Ways to Run in One Shot)
 
@@ -103,10 +105,13 @@ Parallax_Banana_3/
     │   ├── index.html
     │   ├── scene.json
     │   └── assets/{desktop,mobile}/*.webp
-    └── neon-kyoto-alley/           # Showcase #2: Rainy Cyber-Watercolor 10-layer demo (GitHub Pages ready)
+    ├── neon-kyoto-alley/           # Showcase #2: Rainy Cyber-Watercolor 10-layer demo (GitHub Pages ready)
+    │   ├── index.html
+    │   ├── scene.json
+    │   └── assets/{desktop,mobile}/*.webp
+    └── eleven-spells-of-kindness/  # Showcase #3: 13-chapter 5-tier product journey (65 embedded plates)
         ├── index.html
-        ├── scene.json
-        └── assets/{desktop,mobile}/*.webp
+        └── preview.webp
 ```
 
 ## Rebuilding, Testing & Visual QA
