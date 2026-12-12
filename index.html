@@ -120,6 +120,33 @@
     border-color: rgba(242, 193, 78, 0.42);
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
   }
+  .card-featured {
+    grid-column: 1 / -1;
+    border-color: rgba(242, 193, 78, 0.34);
+    background: linear-gradient(135deg, var(--surface) 0%, #14212e 100%);
+  }
+  .card-featured .badge {
+    background: linear-gradient(135deg, var(--gold), #e8a932);
+    color: #11161d;
+    border-color: transparent;
+  }
+  @media (min-width: 780px) {
+    .card-featured {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: stretch;
+    }
+    .card-featured .thumb {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+    .card-featured .card-body {
+      padding: 28px 30px;
+    }
+    .card-featured .card-body h3 {
+      font-size: 1.48rem;
+    }
+  }
   .thumb {
     position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0c1219;
   }
@@ -177,6 +204,8 @@
     font-size: 0.86rem;
     text-align: center;
   }
+  footer a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  footer a:hover { color: var(--ink); }
 
   @media (prefers-reduced-motion: reduce) {
     .card, .thumb img, .btn { transition: none !important; transform: none !important; }
@@ -192,6 +221,7 @@
         <a href="#quickstart">Quickstart</a>
         <a href="https://github.com/avescheong/Parallax_Banana_3/blob/main/SKILL.md">Agent SKILL.md</a>
         <a href="https://github.com/avescheong/Parallax_Banana_3">GitHub</a>
+        <a href="https://avescheong.github.io/GitHub_Aves_Cheong/" target="_blank" rel="noopener noreferrer">Aves Cheong Hub ↗</a>
       </nav>
     </div>
   </header>
@@ -206,9 +236,10 @@
           pixel-locked day-to-dusk crossfades, live ambient particles, and an interactive 3D Layer Studio.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="examples/hero-kai-pythonia/index.html">Launch Hero Kai Flagship</a>
-          <a class="btn" href="examples/neon-kyoto-alley/index.html">Launch Neon Kyoto Rain</a>
-          <a class="btn" href="https://github.com/avescheong/Parallax_Banana_3">View Source on GitHub</a>
+          <a class="btn btn-primary" href="examples/eleven-spells-of-kindness/index.html">Launch Eleven Spells Journey</a>
+          <a class="btn" href="examples/hero-kai-pythonia/index.html">Hero Kai Valley</a>
+          <a class="btn" href="examples/neon-kyoto-alley/index.html">Neon Kyoto Rain</a>
+          <a class="btn" href="https://avescheong.github.io/GitHub_Aves_Cheong/" target="_blank" rel="noopener noreferrer">Aves Cheong Hub ↗</a>
         </div>
       </div>
     </section>
@@ -220,10 +251,27 @@
           <span>Auto-switches native 16:9 &amp; 9:16 plates on computer and phone</span>
         </div>
         <div class="grid">
+          <a class="card card-featured" href="examples/eleven-spells-of-kindness/index.html">
+            <div class="thumb">
+              <img src="examples/eleven-spells-of-kindness/preview.webp" alt="Hero Kai and the Eleven Spells of Kindness 13-chapter scroll journey preview" fetchpriority="high">
+              <span class="badge">Main Flagship · 13-Chapter Journey</span>
+            </div>
+            <div class="card-body">
+              <h3>Hero Kai · Eleven Spells of Kindness</h3>
+              <p>Complete 13-chapter, 5-tier bilingual scroll journey with 65 embedded parallax plates, floating chapter rail, and direct chapter launchers.</p>
+              <div class="pills">
+                <span class="pill">13 Chapters · 65 Plates</span>
+                <span class="pill">5-Tier Parallax</span>
+                <span class="pill">Bilingual EN / 中文</span>
+              </div>
+              <div class="card-foot"><span>Launch 13-Chapter Journey</span><span>→</span></div>
+            </div>
+          </a>
+
           <a class="card" href="examples/hero-kai-pythonia/index.html">
             <div class="thumb">
-              <img src="examples/hero-kai-pythonia/assets/desktop/layer_1a_day.webp" alt="Hero Kai Scrolls of Pythonia sunlit valley parallax preview" fetchpriority="high">
-              <span class="badge">Flagship #1 · Fantasy</span>
+              <img src="examples/hero-kai-pythonia/assets/desktop/layer_1a_day.webp" alt="Hero Kai Scrolls of Pythonia sunlit valley parallax preview" loading="lazy">
+              <span class="badge">Showcase #2 · Fantasy</span>
             </div>
             <div class="card-body">
               <h3>Hero Kai · Scrolls of Pythonia</h3>
@@ -240,7 +288,7 @@
           <a class="card" href="examples/neon-kyoto-alley/index.html">
             <div class="thumb">
               <img src="examples/neon-kyoto-alley/assets/desktop/layer_1a_day.webp" alt="Neon Kyoto Rain Lantern Cat Alley parallax preview" loading="lazy">
-              <span class="badge">Showcase #2 · Nocturne</span>
+              <span class="badge">Showcase #3 · Nocturne</span>
             </div>
             <div class="card-body">
               <h3>Neon Kyoto Rain · Lantern Cat Alley</h3>
@@ -251,23 +299,6 @@
                 <span class="pill">X-Ray Curtain</span>
               </div>
               <div class="card-foot"><span>Open Live 3-Act Showcase</span><span>→</span></div>
-            </div>
-          </a>
-
-          <a class="card" href="examples/eleven-spells-of-kindness/index.html">
-            <div class="thumb">
-              <img src="examples/eleven-spells-of-kindness/preview.webp" alt="Hero Kai and the Eleven Spells of Kindness 13-chapter scroll journey preview" loading="lazy">
-              <span class="badge">Showcase #3 · Product Landing</span>
-            </div>
-            <div class="card-body">
-              <h3>Hero Kai · Eleven Spells of Kindness</h3>
-              <p>Complete 13-chapter, 5-tier bilingual scroll journey with 65 embedded parallax plates, floating chapter rail, and direct chapter launchers.</p>
-              <div class="pills">
-                <span class="pill">13 Chapters · 65 Plates</span>
-                <span class="pill">5-Tier Parallax</span>
-                <span class="pill">Bilingual EN / 中文</span>
-              </div>
-              <div class="card-foot"><span>Open 13-Chapter Journey</span><span>→</span></div>
             </div>
           </a>
         </div>
@@ -293,7 +324,7 @@ python parallax_banana.py "A misty bamboo forest with a glowing lantern bridge" 
 
   <footer>
     <div class="wrap">
-      Parallax Banana 3 · MIT License · Zero-CDN MWG v1.0.4 Runtime · 11/11 Automated Tests Passing
+      Part of the <a href="https://avescheong.github.io/GitHub_Aves_Cheong/" target="_blank" rel="noopener noreferrer">Aves Cheong Ecosystem Hub ↗</a> · Parallax Banana 3 · MIT License · Zero-CDN MWG v1.0.4 Runtime · 11/11 Automated Tests Passing
     </div>
   </footer>
 

@@ -16,6 +16,7 @@ Powered by **Google Gemini (Nano Banana)** for cohesive dual-aspect art generati
 By separating **creative generation** (Google Gemini / Nano Banana) from **deterministic engineering** (alpha extraction, Lanczos WebP sizing, input sanitization, and zero-CDN HTML compilation), every generated page ships ready to drop onto GitHub Pages, Netlify, or any static host.
 
 - **Explore the Live Hub:** [https://avescheong.github.io/Parallax_Banana_3/](https://avescheong.github.io/Parallax_Banana_3/)
+- **Aves Cheong Ecosystem Hub:** [https://avescheong.github.io/GitHub_Aves_Cheong/](https://avescheong.github.io/GitHub_Aves_Cheong/)
 
 ## Why Parallax Banana 3 Works in One Shot
 
@@ -35,13 +36,13 @@ All demos ship unpacked and GitHub Pages-ready under `examples/`, linked from th
 
 | Showcase | Live Demo | Genre & Palette | Day → Dusk Lighting | Hero Subject (Z=4) | Particle Engine (Z=5) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`examples/eleven-spells-of-kindness/`** *(Main Flagship)* | [Launch Demo](https://avescheong.github.io/Parallax_Banana_3/examples/eleven-spells-of-kindness/) | 13-Chapter Product Scroll Journey | 13 Per-Chapter Day → Dusk Transitions | Hero Kai & Companions (65 Embedded Plates) | Multi-Chapter Ambient Particles |
 | **`examples/hero-kai-pythonia/`** | [Launch Demo](https://avescheong.github.io/Parallax_Banana_3/examples/hero-kai-pythonia/) | Sunlit Anime Watercolor Fantasy | Emerald Morning → Firefly Twilight | Zero-Drift Hero Kai (4.0H Canon) | Pollen → Fireflies |
 | **`examples/neon-kyoto-alley/`** | [Launch Demo](https://avescheong.github.io/Parallax_Banana_3/examples/neon-kyoto-alley/) | Rainy Cyber-Watercolor Nocturne | Blue-Hour Rain → Midnight Neon Lanterns | Calico Lantern Cat on Cobblestone Bridge | Rain → Neon Sparks |
-| **`examples/eleven-spells-of-kindness/`** | [Launch Demo](https://avescheong.github.io/Parallax_Banana_3/examples/eleven-spells-of-kindness/) | 13-Chapter Product Scroll Journey | 13 Per-Chapter Day → Dusk Transitions | Hero Kai & Companions (65 Embedded Plates) | Multi-Chapter Ambient Particles |
 
-- **Hero Kai · Scrolls of Pythonia ([Live](https://avescheong.github.io/Parallax_Banana_3/examples/hero-kai-pythonia/) · [`examples/hero-kai-pythonia/index.html`](examples/hero-kai-pythonia/index.html)):** Flagship sunlit valley demo with interleaved `PYTHONIA` headline tucking behind a stone bridge ridge (`Z=3`), Hero Kai (`Z=4`), sun-dappled oak & fern foreground (`Z=6`), plus the Live Morning↔Twilight X-Ray Curtain Slider and 3D Drag-to-Orbit Exploded Layer Studio.
+- **Hero Kai · Eleven Spells of Kindness — Main Flagship ([Live](https://avescheong.github.io/Parallax_Banana_3/examples/eleven-spells-of-kindness/) · [`examples/eleven-spells-of-kindness/index.html`](examples/eleven-spells-of-kindness/index.html)):** Complete 13-chapter, 5-tier bilingual (EN / 中文) product showcase scroll journey with 65 embedded WebP parallax plates, a floating chapter progress rail, and direct chapter launchers.
+- **Hero Kai · Scrolls of Pythonia ([Live](https://avescheong.github.io/Parallax_Banana_3/examples/hero-kai-pythonia/) · [`examples/hero-kai-pythonia/index.html`](examples/hero-kai-pythonia/index.html)):** Sunlit valley 10-layer demo with interleaved `PYTHONIA` headline tucking behind a stone bridge ridge (`Z=3`), Hero Kai (`Z=4`), sun-dappled oak & fern foreground (`Z=6`), plus the Live Morning↔Twilight X-Ray Curtain Slider and 3D Drag-to-Orbit Exploded Layer Studio.
 - **Neon Kyoto Rain · Lantern Cat Alley ([Live](https://avescheong.github.io/Parallax_Banana_3/examples/neon-kyoto-alley/) · [`examples/neon-kyoto-alley/index.html`](examples/neon-kyoto-alley/index.html)):** Moody nocturnal rain showcase proving clean alpha extraction (`6/6` native RGBA pass) on wet cobblestone midground (`Z=3`), Calico Lantern Cat (`Z=4`), and rain-beaded crimson autumn maple & glowing red paper lantern framing (`Z=6`).
-- **Hero Kai · Eleven Spells of Kindness ([Live](https://avescheong.github.io/Parallax_Banana_3/examples/eleven-spells-of-kindness/) · [`examples/eleven-spells-of-kindness/index.html`](examples/eleven-spells-of-kindness/index.html)):** Complete 13-chapter, 5-tier bilingual (EN / 中文) product showcase scroll journey with 65 embedded WebP parallax plates, a floating chapter progress rail, and direct chapter launchers.
 
 ## Quickstart (3 Ways to Run in One Shot)
 
